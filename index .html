@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fasttrack – Staff Follow-up</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#eef0f3;--sf:#fff;--ink:#15171c;--mute:#6a707c;--line:#e3e6ea;--ac:#ffc21a;--aci:#15171c;--ok:#1a9b64;--okb:#dff5ea;--bad:#c93a3a;--badb:#fde3e3;--warn:#a86400;--warnb:#fff0cf;--fc:#2563eb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--sf:#181b21;--ink:#f1f2f4;--mute:#9097a3;--line:#2a2e36;--ok:#4cd698;--okb:#12332a;--bad:#ff7b7b;--badb:#3b1a1a;--warn:#ffc86b;--warnb:#3a2d10;--fc:#7aa7ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1115;--sf:#181b21;--ink:#f1f2f4;--mute:#9097a3;--line:#2a2e36;--ok:#4cd698;--okb:#12332a;--bad:#ff7b7b;--badb:#3b1a1a;--warn:#ffc86b;--warnb:#3a2d10;--fc:#7aa7ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45;min-height:100vh}
+:focus-visible{outline:2px solid var(--fc);outline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,.num{font-family:'Bricolage Grotesque','DM Sans',system-ui,sans-serif}
+.mark{width:36px;height:36px;border-radius:10px;background:var(--ac);color:var(--aci);display:grid;place-items:center;font:800 20px 'Bricolage Grotesque',sans-serif;flex:none}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lbox{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:30px;width:100%;max-width:420px}
+.lbox .brand{display:flex;gap:10px;align-items:center;margin-bottom:22px}
+.lbox h1{font-size:24px;letter-spacing:-.5px;line-height:1.1}.lbox small{color:var(--mute)}
+label{display:grid;gap:5px;font-size:13px;font-weight:600}
+input,select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-weight:400;width:100%}
+.stack{display:grid;gap:14px}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.hint{background:var(--warnb);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13px}
+.btn{border:1px solid var(--line);background:var(--sf);border-radius:10px;padding:9px 14px;font-weight:600}.btn:hover{background:var(--bg)}
+.btn.pri{background:var(--ac);color:var(--aci);border-color:var(--ac)}.btn.pri:hover{filter:brightness(.95)}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn.bad{background:var(--badb);color:var(--bad);border-color:var(--badb)}
+.bar{background:#15171c;color:#fff;display:flex;align-items:center;gap:14px;padding:12px 24px;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;flex-wrap:wrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#15171c;z-index:21}
+.bar b{font:800 18px 'Bricolage Grotesque',sans-serif}
+.bar nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.bar nav button{background:none;border:0;color:#9aa1ad;padding:8px 12px;border-radius:9px;font-weight:600}
+.bar nav button.on{background:var(--ac);color:var(--aci)}
+.who{display:flex;gap:10px;align-items:center;font-size:13px;flex-wrap:wrap}.who .btn{background:transparent;color:#fff;border-color:#3a3f48}
+.wrap{max-width:1180px;margin:0 auto;padding:24px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.hd h2{font-size:26px;letter-spacing:-.5px;line-height:1.1}.hd p{color:var(--mute);margin-top:3px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);background:var(--sf);border:1px solid var(--line);border-radius:16px;margin-bottom:18px;overflow:hidden}
+.kp div{padding:16px 20px;border-right:1px solid var(--line)}.kp div:last-child{border:0}
+.kp small{color:var(--mute)}.kp .num{display:block;font-size:30px;font-weight:800;line-height:1.15}
+.kp .hot{background:var(--ac);color:var(--aci)}.kp .hot small{color:rgba(21,23,28,.7)}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:16px;margin-bottom:18px}
+.tool{display:flex;gap:8px;padding:14px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:end}
+.tool>*{width:auto;flex:1;min-width:130px}.tool .btn{flex:none}
+.sc{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:640px}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--mute);padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border:0}
+tbody tr.go{cursor:pointer}tbody tr.go:hover{background:var(--bg)}
+.plate{font:700 12px ui-monospace,Menlo,Consolas,monospace;border:1.5px solid var(--ink);border-radius:5px;padding:2px 7px;white-space:nowrap}
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+.tag.ok{background:var(--okb);color:var(--ok)}.tag.bad{background:var(--badb);color:var(--bad)}.tag.wait{background:var(--warnb);color:var(--warn)}.tag.allot{background:#e0e7ff;color:#3730a3}
+.tabs{display:flex;gap:4px;padding:10px 14px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;font-weight:600;color:var(--mute);white-space:nowrap}
+.tabs button.on{border-color:var(--ac);color:var(--ink)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:14px;border-bottom:1px solid var(--line);align-items:end}
+.empty{padding:34px;text-align:center;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--ink);color:var(--sf);padding:12px 20px;border-radius:12px;font-weight:600;z-index:200;transition:transform .25s}.toast.show{transform:translate(-50%,0)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pad{padding:16px}.pad h3{margin-bottom:10px}
+textarea{min-height:110px;font:12px ui-monospace,Menlo,Consolas,monospace}
+.codebox{min-height:360px;white-space:pre;font:12px ui-monospace,Menlo,Consolas,monospace}
+.steps{padding-left:20px;display:grid;gap:7px;color:var(--mute)}
+.syncdot{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#9aa1ad}
+.syncdot i{width:8px;height:8px;border-radius:50%;background:#9aa1ad;display:inline-block}
+.syncdot.live i{background:#4cd698}.syncdot.local i{background:#ffc86b}.syncdot.err i{background:#ff7b7b}
+@media (max-width:820px){.kp{grid-template-columns:repeat(2,1fr)}.kp div:nth-child(2){border-right:0}.kp div:nth-child(-n+2){border-bottom:1px solid var(--line)}.two{grid-template-columns:1fr}.wrap{padding:14px}.bar{padding:10px 14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.post{display:flex;gap:12px;padding:14px;border-bottom:1px solid var(--line)}.post:last-child{border:0}
+.vote{display:grid;gap:2px;justify-items:center;align-content:start;min-width:44px}.vote button{background:none;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-weight:700}.vote button.on{background:var(--ac);color:var(--aci);border-color:var(--ac)}
+.pb{flex:1;min-width:0}.pb h3{font-size:16px;margin-bottom:2px}.meta{color:var(--mute);font-size:12px;margin-bottom:6px}.cm{margin-top:8px;padding-left:10px;border-left:2px solid var(--line);display:grid;gap:4px;font-size:13px}.cf{display:flex;gap:6px;margin-top:8px}.cf input{flex:1}
+.reactions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.reaction{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:1px solid var(--line);border-radius:16px;font-size:13px;cursor:pointer;background:var(--sf);transition:all .15s}
+.reaction:hover{background:var(--bg);border-color:var(--mute)}
+.reaction.on{background:var(--ac);color:var(--aci);border-color:var(--ac)}
+.reaction .emoji{font-size:16px}
+.reaction .count{font-weight:600;font-size:12px}
+.vid-badge{display:inline-block;background:var(--ink);color:var(--sf);padding:2px 8px;border-radius:6px;font:700 11px ui-monospace,Menlo,Consolas,monospace;margin-right:6px}
+.chat{display:flex;flex-direction:column}
+.chatbox{height:58vh;min-height:320px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg);border-bottom:1px solid var(--line)}
+.msg{max-width:78%;padding:8px 12px;border-radius:14px;background:var(--sf);border:1px solid var(--line);align-self:flex-start;word-break:break-word}
+.msg.me{align-self:flex-end;background:var(--ac);color:var(--aci);border-color:var(--ac)}
+.msg .mh{font-size:11px;font-weight:700;margin-bottom:2px;opacity:.75;display:flex;gap:8px;align-items:center}
+.msg .mh button{background:none;border:0;font-size:11px;opacity:.7;padding:0}
+.dsep{align-self:center;font-size:11px;color:var(--mute);background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:2px 10px}
+.chatform{display:flex;gap:8px;padding:12px}.chatform input{flex:1}
+.nbadge{display:inline-block;background:var(--bad);color:#fff;border-radius:10px;padding:0 7px;font-size:11px;margin-left:5px}
+.notes>summary{padding:14px 16px;font-weight:700;cursor:pointer;font-family:'Bricolage Grotesque','DM Sans',sans-serif;font-size:16px}
+.nrow{padding:10px 16px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.nrow .nt{flex:1;min-width:180px}.nrow small{color:var(--mute)}
+.ndate{padding:6px 16px;background:var(--bg);font-size:12px;font-weight:700;color:var(--mute);border-top:1px solid var(--line)}
+.imp{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:13px;white-space:pre-wrap;max-height:200px;overflow:auto}
+.following-badge{display:inline-block;background:var(--okb);color:var(--ok);padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600;margin-left:6px}
+.av{width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px;display:inline-block}.av.sm{width:20px;height:20px;margin-right:4px}.av-ini{background:var(--ac);color:var(--aci);font:700 12px 'Bricolage Grotesque',sans-serif;display:inline-grid;place-items:center}.sp{white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="app"></div><div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fd=d=>d?new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'';
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)};
+
+// ✅ HARDCODED SHARED BACKEND URL
+let API_URL=(()=>{try{return localStorage.getItem('ft_api')}catch(e){return null}})()||'https://script.google.com/macros/s/AKfycbx6EqZwOwwMpoZnvV8jo0yDkYdzSkrl-fAE1cCvOg769bV285SfIyBlvLioKZJp_UxzwQ/exec';
+
+const S={users:{},vehicles:{},logs:{},posts:{},comments:{},trips:{},advances:{}};
+let dbMode=API_URL.startsWith('https://')?'shared':'local';
+let syncState=dbMode==='shared'?'local':'local';
+const DEFAULT_ADMIN={password:'Fasttrack@2026',name:'Admin',role:'admin'};
+let me=null,view='home',vid=null,tab='followup',from='',to='',fstaff='',q='';
+let nv='',nf='',nt='',notesOpen=true;
+try{const s=sessionStorage.getItem('ft_me');if(s)me=JSON.parse(s)}catch(e){}
+
+const REACTIONS=['👍','🔥','👏','❤️','😂','😮','🎉','💯'];
+
+const TABS={
+ followup:{l:'Follow-up',f:[{k:'came',l:'Did they come?',t:'sel',o:['Yes','No']},{k:'followed',l:'Did I follow up?',t:'sel',o:['Yes','No']},{k:'said',l:'What they said',t:'text'}]},
+ complaint:{l:'Complaints',f:[{k:'text',l:'Complaint',t:'text'},{k:'status',l:'Status',t:'sel',o:['Open','Resolved']}]},
+ local:{l:'Local data',f:[{k:'km',l:'Local km',t:'number'},{k:'amount',l:'Amount (₹)',t:'number'},{k:'text',l:'Note',t:'text'}]},
+ empty:{l:'Empty km',f:[{k:'km',l:'Empty km',t:'number'},{k:'text',l:'Note',t:'text'}]},
+ cust:{l:'Customer complaints',f:[{k:'customer',l:'Customer',t:'text'},{k:'text',l:'Complaint',t:'text'},{k:'status',l:'Status',t:'sel',o:['Open','Resolved']}]},
+ trips:{l:'Trips report',f:[{k:'trips',l:'Trips',t:'number'},{k:'km',l:'Total km',t:'number'},{k:'amount',l:'Collection (₹)',t:'number'}]}
+};
+
+const GS_CODE = `/**
+ * Fasttrack – Google Apps Script Backend
+ * Deployed URL: https://script.google.com/macros/s/AKfycbx6EqZwOwwMpoZnvV8jo0yDkYdzSkrl-fAE1cCvOg769bV285SfIyBlvLioKZJp_UxzwQ/exec
+ */
+const SHEET_NAMES = ['users','vehicles','logs','posts','comments','trips','advances'];
+function doPost(e) {
+  try {
+    const body = JSON.parse(e.postData.contents || '{}');
+    return json(handleAction(body.action, body));
+  } catch (err) { return json({ error: err.message || String(err) }); }
+}
+function doGet() { return json({ ok: true, app: 'Fasttrack Backend', version: '2.0' }); }
+function json(obj) { return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON); }
+function handleAction(action, body) {
+  switch (action) {
+    case 'login': return doLogin(body);
+    case 'pull': return doPull(body);
+    case 'save': return doSave(body);
+    case 'del': return doDelete(body);
+    case 'vote': return doVote(body);
+    case 'claim': return doClaim(body);
+    case 'react': return doReact(body);
+    case 'bulkSave': return doBulkSave(body);
+    case 'ping': return { ok:true, time:new Date().toISOString() };
+    default: throw new Error('Unknown action: ' + action);
+  }
+}
+function authUser(body) {
+  const u = String(body.u || '').trim().toLowerCase();
+  const p = String(body.p || '');
+  if (!u || !p) throw new Error('Login required');
+  const users = getAllRecords('users');
+  let rec = users[u];
+  if (!rec && Object.keys(users).length === 0 && u === 'admin' && p === 'Fasttrack@2026') {
+    rec = { password:'Fasttrack@2026', name:'Admin', role:'admin' };
+    saveRecord('users','admin',rec);
+  }
+  if (!rec || rec.password !== p) throw new Error('Password does not match');
+  return { username:u, name:rec.name || u, role:rec.role || 'staff' };
+}
+function canAssign(user) { return user.role === 'admin' || user.role === 'assigner'; }
+function staffList(v) { return String((v && v.staff) || '').split(',').map(x => x.trim()).filter(Boolean); }
+function requireAdmin(body) { const user = authUser(body); if (user.role !== 'admin') throw new Error('Admin only'); return user; }
+function doLogin(body) {
+  const u = String(body.u || '').trim().toLowerCase();
+  const p = String(body.p || '');
+  if (!u || !p) throw new Error('Username and password required');
+  const users = getAllRecords('users');
+  let rec = users[u];
+  if (!rec && Object.keys(users).length === 0 && u === 'admin') {
+    rec = { password:'Fasttrack@2026', name:'Admin', role:'admin' };
+    if (p !== rec.password) throw new Error('Password does not match');
+    saveRecord('users','admin',rec);
+  }
+  if (!rec) throw new Error('User not found');
+  if (rec.password !== p) throw new Error('Password does not match');
+  return { user: { username:u, name:rec.name || u, role:rec.role || 'staff' } };
+}
+function doPull(body) { authUser(body); const data = {}; SHEET_NAMES.forEach(name => data[name] = getAllRecords(name)); return { data }; }
+function doSave(body) {
+  const user = authUser(body);
+  const c = body.c, id = String(body.id || '').trim(), data = body.data || {};
+  if (!SHEET_NAMES.includes(c)) throw new Error('Invalid collection: ' + c);
+  if (!id) throw new Error('ID required');
+  if (c === 'vehicles') {
+    if (staffList(data).length > 5) throw new Error('Maximum 5 staff per vehicle');
+    const old = getRecord('vehicles', id);
+    if (!old && !canAssign(user)) throw new Error('Only admin can create vehicle ID');
+    if (old && !canAssign(user) && !staffList(old).includes(user.username)) throw new Error('Only assigned staff or admin can edit this vehicle');
+    if (old && !canAssign(user) && staffList(old).join(',') !== staffList(data).join(',')) throw new Error('Only admin can allot vehicle to staff');
+  }
+  if (c === 'logs') {
+    const vehicle = getRecord('vehicles', data.vid);
+    if (!vehicle) throw new Error('Vehicle not found');
+    if (!canAssign(user) && !staffList(vehicle).includes(user.username)) throw new Error('Only assigned staff can edit driver follow-up');
+  }
+  if (c === 'advances') {
+    const old = getRecord('advances', id);
+    if (old && !canAssign(user)) {
+      if (String(old.allottedTo || '') !== String(data.allottedTo || '') || String(old.status || '') !== String(data.status || '')) throw new Error('Only admin can allot advance trip');
+    }
+  }
+  saveRecord(c, id, data); return { ok:true };
+}
+function doDelete(body) {
+  const user = authUser(body);
+  const c = body.c, id = String(body.id || '').trim();
+  if (!SHEET_NAMES.includes(c)) throw new Error('Invalid collection: ' + c);
+  if (!id) throw new Error('ID required');
+  const old = getRecord(c,id); if (!old) return { ok:true };
+  if (c === 'vehicles' && !canAssign(user)) throw new Error('Only admin can delete vehicle');
+  if (c === 'logs') {
+    const vehicle = getRecord('vehicles', old.vid);
+    if (!canAssign(user) && !staffList(vehicle).includes(user.username)) throw new Error('Only assigned staff can delete this log');
+  }
+  if (c === 'advances' && !canAssign(user) && old.by !== user.username) throw new Error('Only creator or admin can delete advance trip');
+  deleteRecord(c,id); return { ok:true };
+}
+function doVote(body) {
+  const user = authUser(body); const id = String(body.id || '');
+  const post = getRecord('posts',id); if (!post) throw new Error('Post not found');
+  const votes = String(post.votes || '').split(',').filter(Boolean);
+  const i = votes.indexOf(user.username);
+  if (i < 0) votes.push(user.username); else votes.splice(i,1);
+  post.votes = votes.join(','); saveRecord('posts',id,post); return { ok:true, votes:post.votes };
+}
+function doClaim(body) {
+  const user = authUser(body); const id = String(body.id || '');
+  const trip = getRecord('trips',id); if (!trip) throw new Error('Trip not found');
+  trip.status = 'Taken'; trip.takenBy = user.name || user.username; trip.takenByUser = user.username;
+  saveRecord('trips',id,trip); return { ok:true };
+}
+function doReact(body) {
+  const user = authUser(body); const id = String(body.id || ''), emoji = String(body.emoji || '');
+  if (!id || !emoji) throw new Error('Post ID and emoji required');
+  const post = getRecord('posts',id); if (!post) throw new Error('Post not found');
+  if (!post.reactions) post.reactions = {};
+  let users;
+  if (typeof body.users === 'string') { users = body.users.split(',').filter(Boolean); } 
+  else { users = String(post.reactions[emoji] || '').split(',').filter(Boolean); const i = users.indexOf(user.username); if (i < 0) users.push(user.username); else users.splice(i,1); }
+  post.reactions[emoji] = users.join(','); saveRecord('posts',id,post); return { ok:true, reactions:post.reactions };
+}
+function doBulkSave(body) {
+  const bulkUser = authUser(body); const data = body.data || {};
+  if (!canAssign(bulkUser)) throw new Error('Admin or assigner only');
+  if (bulkUser.role !== 'admin' && Object.keys(data).some(k => k !== 'vehicles')) throw new Error('Assigner can only upload vehicles');
+  SHEET_NAMES.forEach(c => { const rows = data[c] || {}; Object.keys(rows).forEach(id => saveRecord(c,id,rows[id])); });
+  return { ok:true };
+}
+function getSheet(name) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    sheet = ss.insertSheet(name);
+    sheet.getRange(1,1,1,3).setValues([['id','data','updated_at']]);
+    sheet.getRange(1,1,1,3).setFontWeight('bold').setBackground('#f3f3f3');
+    sheet.setFrozenRows(1);
+  }
+  if (sheet.getLastRow() === 0) { sheet.getRange(1,1,1,3).setValues([['id','data','updated_at']]); sheet.setFrozenRows(1); }
+  return sheet;
+}
+function getAllRecords(name) {
+  const sheet = getSheet(name); const lastRow = sheet.getLastRow(); if (lastRow < 2) return {};
+  const values = sheet.getRange(2,1,lastRow-1,2).getValues(); const result = {};
+  values.forEach(row => {
+    const id = String(row[0] || '').trim(); if (!id) return;
+    try { result[id] = typeof row[1] === 'string' ? JSON.parse(row[1]) : row[1]; } catch(e) { result[id] = {}; }
+  });
+  return result;
+}
+function getRecord(name,id) {
+  const sheet = getSheet(name); const lastRow = sheet.getLastRow(); if (lastRow < 2) return null;
+  const values = sheet.getRange(2,1,lastRow-1,2).getValues();
+  for (let i=0; i<values.length; i++) {
+    if (String(values[i][0]) === String(id)) {
+      try { return typeof values[i][1] === 'string' ? JSON.parse(values[i][1]) : values[i][1]; } catch(e) { return null; }
+    }
+  }
+  return null;
+}
+function saveRecord(name,id,data) {
+  const sheet = getSheet(name); const lastRow = sheet.getLastRow(); const dataStr = JSON.stringify(data || {}); const now = new Date();
+  if (lastRow >= 2) {
+    const ids = sheet.getRange(2,1,lastRow-1,1).getValues();
+    for (let i=0; i<ids.length; i++) { if (String(ids[i][0]) === String(id)) { sheet.getRange(i+2,2,1,2).setValues([[dataStr,now]]); return; } }
+  }
+  sheet.appendRow([id,dataStr,now]);
+}
+function deleteRecord(name,id) {
+  const sheet = getSheet(name); const lastRow = sheet.getLastRow(); if (lastRow < 2) return;
+  const ids = sheet.getRange(2,1,lastRow-1,1).getValues();
+  for (let i=0; i<ids.length; i++) { if (String(ids[i][0]) === String(id)) { sheet.deleteRow(i+2); return; } }
+}
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Fasttrack Setup').addItem('Initialize Sheets','initializeSheets').addItem('Create Default Admin','createDefaultAdmin').addToUi();
+}
+function initializeSheets() { SHEET_NAMES.forEach(name => getSheet(name)); SpreadsheetApp.getUi().alert('Fasttrack sheets initialized:\\n\\n' + SHEET_NAMES.join('\\n')); }
+function createDefaultAdmin() { saveRecord('users','admin',{ password:'Fasttrack@2026', name:'Admin', role:'admin' }); SpreadsheetApp.getUi().alert('Default admin created:\\n\\nadmin / Fasttrack@2026'); }
+`;
+
+/* local save fallback */
+function loadLocal(){ try{ const raw=localStorage.getItem('ft_local_db'); if(raw)Object.assign(S,JSON.parse(raw)); }catch(e){} }
+function saveLocal(){ if(dbMode==='local'){ try{localStorage.setItem('ft_local_db',JSON.stringify(S))}catch(e){} } }
+if(dbMode==='local')loadLocal();
+
+/* data layer */
+function setUrl(u){
+ u=String(u||'').trim();
+ if(!u.startsWith('https://'))return false;
+ API_URL=u; dbMode='shared'; syncState='local';
+ try{localStorage.setItem('ft_api',u)}catch(e){}
+ return true;
+}
+function disconnectSheet(){
+ try{localStorage.removeItem('ft_api')}catch(e){}
+ API_URL='https://script.google.com/macros/s/AKfycbx6EqZwOwwMpoZnvV8jo0yDkYdzSkrl-fAE1cCvOg769bV285SfIyBlvLioKZJp_UxzwQ/exec';
+ dbMode='shared'; syncState='local';
+ toast('Reverted to default shared sheet URL.');
+ render();
+}
+async function api(action,x={}){
+ const r=await fetch(API_URL,{ method:'POST', body:JSON.stringify({action,u:me?.u,p:me?.p,...x}) });
+ const j=await r.json();
+ if(j.error)throw new Error(j.error);
+ return j;
+}
+let lastSync='';
+async function pull(m){
+ m=m===true;
+ if(dbMode!=='shared'||!me)return;
+ try{
+  const j=await api('pull');
+  Object.assign(S,{users:{},vehicles:{},logs:{},posts:{},comments:{},trips:{},advances:{}},j.data);
+  lastSync=new Date().toLocaleTimeString();
+  syncState='live';
+  if(m||(document.activeElement&&document.activeElement.id==='chatin')||!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render();
+  if(m)toast('Synced with Google Sheet');
+ }catch(e){
+  syncState='err';
+  if(/password/i.test(e.message))logout();
+  else if(m)toast('Sync failed: '+e.message);
+ }
+}
+function put(c,id,o){
+ S[c][id]=o;
+ saveLocal();
+ if(dbMode==='shared')api('save',{c,id,data:o}).then(()=>pull()).catch(e=>toast('Could not save: '+e.message));
+ render();
+}
+function del(c,id){
+ delete S[c][id];
+ saveLocal();
+ if(dbMode==='shared')api('del',{c,id}).then(()=>pull()).catch(e=>toast('Could not delete: '+e.message));
+ render();
+}
+function initDb(){ render(); pull(); setInterval(()=>pull(),20000); setInterval(()=>{if(me&&view==='chat'&&!vid)pull()},5000); }
+const nid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const addPost=(type,vid,text)=>put('posts',nid(),{type,vid,text,status:'Open',by:me.u,name:me.name,date:today(),votes:'',reactions:{}});
+
+/* auth */
+async function login(u,p){
+ u=u.trim().toLowerCase();
+ let rec;
+ if(dbMode==='shared'){
+  try{ rec=(await api('login',{u,p})).user; }
+  catch(e){ return e.message==='Failed to fetch'?'Cannot reach the Google Sheet. Check internet connection.':false; }
+ }else{
+  rec=S.users[u]||(!Object.keys(S.users).length&&u==='admin'?DEFAULT_ADMIN:null);
+  if(!rec||rec.password!==p)return false;
+ }
+ me={u,p,name:rec.name||u,role:rec.role||'staff'};
+ try{sessionStorage.setItem('ft_me',JSON.stringify(me))}catch(e){}
+ view='home';vid=null;
+ await pull();
+ render();
+ return true;
+}
+function logout(){ me=null; try{sessionStorage.removeItem('ft_me')}catch(e){} render(); }
+
+/* helpers */
+const allVeh=()=>Object.entries(S.vehicles).map(([id,v])=>({id,...v})).sort((a,b)=>a.id.localeCompare(b.id));
+const myVeh=()=>allVeh().filter(v=>isAsg()||staffsOf(v).includes(me.u));
+const logsOf=(id,k)=>Object.entries(S.logs).map(([i,l])=>({i,...l})).filter(l=>l.vid===id&&(!k||l.kind===k)).sort((a,b)=>b.date.localeCompare(a.date));
+function todayFU(id){const l=logsOf(id,'followup').find(x=>x.date===today());return l||null}
+const isAsg=()=>me.role==='admin'||me.role==='assigner';
+const staffsOf=v=>String(v?.staff||'').split(',').map(x=>x.trim()).filter(Boolean);
+const MAX_STAFF=5;
+let keepPic='';
+const picOf=u=>S.users[u]?.pic||'';
+const avatar=(u,name,cls='av')=>{const p=picOf(u);return p?`<img class="${cls}" src="${p}" alt="">`:`<span class="${cls} av-ini">${esc(String(name||u||'?').trim().charAt(0).toUpperCase())}</span>`};
+function shrinkPic(file){return new Promise(res=>{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{const N=96,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');const m=Math.min(img.width,img.height);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,N,N);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',0.8))};img.onerror=()=>{URL.revokeObjectURL(url);res('')};img.src=url})}
+function canEditVehicle(id){ const v=S.vehicles[id]; if(!v)return false; return isAsg()||staffsOf(v).includes(me.u); }
+function csvParse(t){
+ const rows=[];let r=[],c='',q=false;
+ for(let i=0;i<t.length;i++){
+  const ch=t[i];
+  if(q){ if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false} else c+=ch; }
+  else if(ch==='"')q=true;
+  else if(ch===','||ch==='\t'){r.push(c);c=''}
+  else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&t[i+1]==='\n')i++; r.push(c);c=''; if(r.some(x=>x.trim()))rows.push(r); r=[]; }
+  else c+=ch;
+ }
+ r.push(c); if(r.some(x=>x.trim()))rows.push(r); if(!rows.length)return[];
+ const h=rows[0].map(x=>x.trim().toLowerCase().replace(/[^a-z]/g,''));
+ return rows.slice(1).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()])));
+}
+async function saveCsv(name,rows){
+ const csv=rows.map(r=>r.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+ const blob=new Blob([csv],{type:'text/csv'});
+ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click();
+}
+async function copyText(t){
+ try{ await navigator.clipboard.writeText(t); toast('Copied'); }
+ catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Copied'); }
+}
+function downloadGs(){
+ const blob=new Blob([GS_CODE],{type:'text/javascript'});
+ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Fasttrack_Backend.gs'; a.click();
+}
+
+
+/* chat + notes (stored in existing 'comments' collection, so no backend change needed) */
+const chatMsgs=()=>Object.entries(S.comments).map(([i,c])=>({i,...c})).filter(c=>c.kind==='chat').sort((a,b)=>(+a.ts||0)-(+b.ts||0));
+const chatSeen=()=>{try{return +localStorage.getItem('ft_chat_seen')||0}catch(e){return 0}};
+const setChatSeen=t=>{try{localStorage.setItem('ft_chat_seen',String(t))}catch(e){}};
+const unreadChat=()=>me?chatMsgs().filter(m=>(+m.ts||0)>chatSeen()&&m.by!==me.u).length:0;
+const noteList=()=>Object.entries(S.comments).map(([i,c])=>({i,...c})).filter(c=>c.kind==='note');
+function chatView(){
+ const all=chatMsgs(),ms=all.slice(-150);
+ if(all.length)setChatSeen(+all[all.length-1].ts||Date.now());
+ let last='';
+ const rows=ms.map(m=>{
+  const d=m.date||'',sep=d!==last?`<div class="dsep">${d===today()?'Today':fd(d)}</div>`:'';last=d;
+  const mine=m.by===me.u,can=mine||me.role==='admin';
+  const t=m.ts?new Date(+m.ts).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):'';
+  return sep+`<div class="msg ${mine?'me':''}"><div class="mh">${avatar(m.by,m.name)}<span>${esc(mine?'You':(m.name||m.by))}</span><span>${t}</span>${can?`<button data-dchat="${m.i}" title="Delete">✕</button>`:''}</div>${esc(m.text)}</div>`;
+ }).join('');
+ return `<div class="hd"><div><h2>Team chat</h2><p>One chat box for everyone. New messages appear automatically.</p></div></div>
+ <div class="card chat"><div class="chatbox" id="chatbox">${rows||'<div class="empty">No messages yet. Say hello to the team.</div>'}</div>
+ <form class="chatform" id="chatform"><input id="chatin" placeholder="Type a message to everyone" autocomplete="off" required><button class="btn pri">Send</button></form></div>`;
+}
+function notesCard(){
+ const fixed=vid||'';
+ const vf=fixed||nv.trim().toUpperCase();
+ let ns=noteList().filter(n=>(!vf||n.vid===vf)&&(!nf||n.date>=nf)&&(!nt||n.date<=nt))
+  .sort((a,b)=>b.date.localeCompare(a.date)||(+b.ts||0)-(+a.ts||0));
+ let last='';
+ const list=ns.map(n=>{
+  const sep=n.date!==last?`<div class="ndate">${n.date===today()?'Today · ':''}${fd(n.date)}</div>`:'';last=n.date;
+  const can=me.role==='admin'||n.by===me.u;
+  return sep+`<div class="nrow"><div>${n.vid?`<span class="vid-badge">${esc(n.vid)}</span>`:'<span class="tag wait">General</span>'}</div><div class="nt">${esc(n.text)}<br><small>${esc(n.name||n.by)}${n.page?' · from '+esc(n.page):''}</small></div>${can?`<button class="btn sm" data-dnote="${n.i}">Delete</button>`:''}</div>`;
+ }).join('');
+ const page=vid?'vehicle page':({home:'fleet',complaint:'complaint zone',feed:'post zone',trip:'trip zone',advance:'advance trips',staff:'staff',sync:'settings',chat:'chat'}[view]||view);
+ return `<details class="card notes" id="notes" ${notesOpen?'open':''}><summary>📝 Notes · vehicle &amp; date wise (${ns.length})</summary>
+ <form class="fg" id="noteform" data-page="${esc(page)}">
+  <label>Vehicle ID${fixed?'':' (optional)'}<input id="n_vid" list="vl_note" placeholder="MA…" value="${esc(fixed)}" ${fixed?'readonly':''}></label><datalist id="vl_note">${allVeh().map(v=>`<option value="${esc(v.id)}">`).join('')}</datalist>
+  <label>Date<input type="date" id="n_date" value="${today()}" required></label>
+  <label style="grid-column:span 2">Comment<input id="n_text" placeholder="Write a note to check later" required></label>
+  <button class="btn pri">Add note</button></form>
+ <div class="tool">${fixed?'':`<label>Filter vehicle<input id="n_fv" list="vl_note" placeholder="All vehicles" value="${esc(nv)}"></label>`}<label>From<input type="date" id="n_ff" value="${nf}"></label><label>To<input type="date" id="n_ft" value="${nt}"></label><button class="btn" id="n_clr">Clear</button></div>
+ ${list||'<div class="empty">No notes for this filter.</div>'}</details>`;
+}
+
+/* excel upload for vehicle IDs (admin) */
+function loadXlsx(){
+ return window.XLSX?Promise.resolve():new Promise((res,rej)=>{
+  const sc=document.createElement('script');
+  sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+  sc.onload=res;sc.onerror=()=>rej(new Error('Could not load Excel reader. Check internet connection.'));
+  document.head.appendChild(sc);
+ });
+}
+async function importVehicles(file){
+ if(!isAsg())return toast('Only admin or assigner can upload vehicle IDs');
+ try{
+  await loadXlsx();
+  const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
+  const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false});
+  if(!rows.length)return toast('Excel file is empty');
+  if(String(rows[0][0]??'').trim().toLowerCase()!=='id')return toast('First heading must be: id');
+  const all=rows.slice(1).map(r=>String(r[0]??'').trim().toUpperCase().replace(/\s+/g,'')).filter(Boolean);
+  const ids=[...new Set(all)];
+  const good=ids.filter(i=>i.startsWith('MA')), bad=ids.filter(i=>!i.startsWith('MA'));
+  if(!good.length)return showImp('No MA vehicle IDs found.\n'+bad.slice(0,8).join('\n'));
+  const add={};good.forEach(i=>{if(!S.vehicles[i])add[i]={driver:'',type:'',plate:'',phone:'',staff:''}});
+  const na=Object.keys(add).length,nu=good.length-na;
+  const msg=`Excel read: ${good.length} MA vehicle IDs\nNew vehicles: ${na}\nAlready in fleet (kept as they are): ${nu}\nSkipped (not starting with MA): ${bad.length}${bad.length?'\n'+bad.slice(0,8).join(', '):''}\n\nAdd to the fleet now?`;
+  if(!confirm(msg))return toast('Upload cancelled');
+  Object.assign(S.vehicles,add);saveLocal();
+  if(dbMode==='shared'&&na){await api('bulkSave',{data:{vehicles:add}});await pull(true)}
+  else render();
+  toast(`Done: ${na} new vehicles added`);
+ }catch(e){toast('Upload failed: '+e.message)}
+}
+function showImp(t){alert(t)}
+
+/* views */
+function render(){
+ const a=$('#app');
+ const cb=$('#chatbox'),keep=cb?{top:cb.scrollTop,bottom:cb.scrollHeight-cb.scrollTop-cb.clientHeight<50}:null;
+ const ci=$('#chatin'),cv=ci?ci.value:'',cfocus=ci&&document.activeElement===ci;
+ a.innerHTML=!me?loginView():shell(); bind();
+ const nb=$('#chatbox');
+ if(nb){nb.scrollTop=(!keep||keep.bottom)?nb.scrollHeight:keep.top;const n=$('#chatin');if(n&&cv)n.value=cv;if(n&&(cfocus||!keep))n.focus()}
+}
+function loginView(){
+ return `<div class="login"><form class="lbox stack" id="lf">
+ <div class="brand"><div class="mark">F</div><div><h1>Fasttrack</h1><small>Staff follow-up sign in</small></div></div>
+ <label>User name<input id="lu" autocomplete="username" autocapitalize="none" required></label>
+ <label>Password<input id="lp" type="password" autocomplete="current-password" required></label>
+ <div class="err" id="le"></div>
+ <button class="btn pri">Sign in</button>
+ <div class="hint">First time? Use <b>admin</b> / <b>Fasttrack@2026</b>. <br>Connected to shared Google Sheet backend.</div>
+ </form></div>`;
+}
+function shell(){
+ const adm=me.role==='admin';
+ const nav=[['home',isAsg()?'Fleet':'My page'],['chat','Chat'],['complaint','Complaint zone'],['feed','Post zone'],['trip','Trip zone'],['advance','Advance Trips']].concat(adm?[['staff','Staff'],['sync','Settings']]:[]);
+ const syncLabel=dbMode==='shared'?(syncState==='live'?'Live sheet':syncState==='err'?'Sync error':'Sheet set'):'Local';
+ const syncClass=dbMode==='shared'?(syncState==='live'?'live':syncState==='err'?'err':'local'):'local';
+ return `<header class="bar"><div class="mark">F</div><b>Fasttrack</b>
+ <nav>${nav.map(n=>`<button data-v="${n[0]}" class="${view===n[0]&&!vid?'on':''}">${n[1]}${n[0]==='chat'&&view!=='chat'&&unreadChat()?`<span class="nbadge">${unreadChat()}</span>`:''}</button>`).join('')}</nav>
+ <div class="who"><span class="syncdot ${syncClass}"><i></i>${syncLabel}</span>${avatar(me.u,me.name)}${esc(me.name)} (${esc(me.u)})
+ <button class="btn sm" id="rf" title="Sync now">🔄</button><button class="btn sm" id="th">🌓</button><button class="btn sm" id="lo">Sign out</button></div></header>
+ <main class="wrap">${vid?vehicleView():view==='staff'?staffView():view==='sync'?syncView():view==='chat'?chatView():view==='complaint'||view==='feed'?zoneView(view):view==='trip'?tripView():view==='advance'?advanceView():homeView()}${notesCard()}</main>`;
+}
+function homeView(){
+ const adm=isAsg();
+ let vs=myVeh();
+ const staffs=[...new Set(vs.flatMap(staffsOf))];
+ const all=vs;
+ if(q)vs=vs.filter(v=>(v.id+v.driver).toLowerCase().includes(q.toLowerCase()));
+ if(fstaff)vs=vs.filter(v=>staffsOf(v).includes(fstaff));
+ const fu=all.map(v=>todayFU(v.id)),done=fu.filter(x=>x&&x.followed==='Yes').length,notCame=fu.filter(x=>x&&x.came==='No').length;
+ return `<div class="hd"><div><h2>${adm?'Fleet follow-up':'Hello, '+esc(me.name)}</h2><p>${adm?'All vehicles and staff':'Your vehicles, assigned to '+esc(me.u)} · ${fd(today())}</p></div></div>
+ <div class="kp"><div><small>${adm?'Vehicles':'My vehicles'}</small><span class="num">${all.length}</span></div><div><small>Followed up today</small><span class="num">${done}</span></div><div><small>Not followed yet</small><span class="num">${all.length-done}</span></div><div class="hot"><small>Did not come today</small><span class="num">${notCame}</span></div></div>
+ <div class="card"><div class="tool"><label>Search<input id="sq" placeholder="Vehicle ID (MA…) or driver" value="${esc(q)}"></label>${adm?`<label>Staff<select id="sf"><option value="">All staff</option>${staffs.map(s=>`<option ${s===fstaff?'selected':''}>${esc(s)}</option>`).join('')}</select></label>`:''}${adm?'<button class="btn pri" id="addv">+ Add vehicle</button><button class="btn" id="upv">📤 Upload Excel</button><button class="btn" id="exv">📥 Excel / CSV list</button><input type="file" id="upfile" accept=".xlsx,.xls,.csv" hidden>':''}</div>
+ ${adm?'<div class="hint" style="margin:0 14px 12px">Excel: only one column named <b>id</b>. Each row below it is an MA vehicle ID. Existing vehicles are kept; new IDs are added. Allot up to 5 staff per vehicle with the Allot button.</div>':''}
+ <div class="sc"><table><thead><tr><th>Vehicle</th><th>Driver</th><th>Plate</th>${adm?'<th>Staff / Allot</th>':''}<th>Today: came?</th><th>Today: followed?</th><th>What they said</th></tr></thead><tbody>
+ ${vs.length?vs.map(v=>{const f=todayFU(v.id);return `<tr class="go" data-vid="${esc(v.id)}"><td><b>${esc(v.id)}</b></td><td>${esc(v.driver)}</td><td><span class="plate">${esc(v.plate||'—')}</span></td>${adm?`<td>${staffsOf(v).map(x=>avatar(x,x,'av sm')+esc(x)).join(', ')||'—'} <button class="btn sm" data-allot-v="${esc(v.id)}">Allot</button></td>`:''}
+ <td>${f?`<span class="tag ${f.came==='Yes'?'ok':'bad'}">${esc(f.came)}</span>`:'<span class="tag wait">Not logged</span>'}</td>
+ <td>${f?`<span class="tag ${f.followed==='Yes'?'ok':'bad'}">${esc(f.followed)}</span>`:'<span class="tag wait">Pending</span>'}</td>
+ <td>${esc(f?.said||'')}</td></tr>`}).join(''):`<tr><td colspan="${adm?7:6}" class="empty">${all.length?'No vehicles match your search.':adm?'No vehicles yet. Add vehicle ID (must start with MA).':'No vehicles assigned to you. Ask admin to allot vehicle ID.'}</td></tr>`}
+ </tbody></table></div></div>`;
+}
+function vehicleView(){
+ const v=S.vehicles[vid];
+ if(!v){vid=null;return homeView()}
+ const T=TABS[tab];
+ const canEdit=canEditVehicle(vid);
+ let ls=logsOf(vid,tab).filter(l=>(!from||l.date>=from)&&(!to||l.date<=to));
+ const sum=tab==='trips'||tab==='local'||tab==='empty'?T.f.filter(f=>f.t==='number').map(f=>`${f.l}: <b>${ls.reduce((a,l)=>a+(+l[f.k]||0),0).toLocaleString('en-IN')}</b>`).join(' · '):`${ls.length} entries`;
+ return `<div class="hd"><div><h2>${esc(vid)} · ${esc(v.driver)}</h2><p><span class="plate">${esc(v.plate||'—')}</span> ${esc(v.type||'')} ${v.phone?'· '+esc(v.phone):''} · Following staff: <b>${staffsOf(v).map(x=>esc(x)).join(', ')||'unassigned'}</b></p></div><button class="btn" id="back">← Back</button></div>
+ <div class="card"><div class="tabs">${Object.keys(TABS).map(k=>`<button data-t="${k}" class="${k===tab?'on':''}">${TABS[k].l}</button>`).join('')}</div>
+ ${canEdit?`<form class="fg" id="addlog"><label>Date<input type="date" id="l_date" value="${today()}" required></label>
+ ${T.f.map(f=>`<label>${f.l}${f.t==='sel'?`<select id="l_${f.k}">${f.o.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input id="l_${f.k}" type="${f.t}" ${f.t==='number'?'min="0" step="any"':''}>`}</label>`).join('')}
+ ${tab==='followup'?'<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="l_share" style="width:auto"> Also post to Post zone</label>':''}<button class="btn pri">Save entry</button></form>`:`<div class="empty" style="background:var(--warnb);color:var(--warn);margin:14px;border-radius:10px">Only admin or allotted staff <b>${esc(staffsOf(v).join(', '))}</b> can edit this driver follow-up.</div>`}
+ <div class="tool"><label>From<input type="date" id="df" value="${from}"></label><label>To<input type="date" id="dt" value="${to}"></label><span style="flex:2;color:var(--mute);align-self:center">${sum}</span></div>
+ <div class="sc"><table><thead><tr><th>Date</th>${T.f.map(f=>`<th>${f.l}</th>`).join('')}<th>By</th><th></th></tr></thead><tbody>
+ ${ls.length?ls.map(l=>`<tr><td>${fd(l.date)}</td>${T.f.map(f=>`<td>${f.k==='came'||f.k==='followed'?`<span class="tag ${l[f.k]==='Yes'?'ok':'bad'}">${esc(l[f.k])}</span>`:f.k==='status'?`<span class="tag ${l[f.k]==='Resolved'?'ok':'wait'}">${esc(l[f.k])}</span>`:esc(l[f.k])}</td>`).join('')}<td>${esc(l.by)}</td><td>${canEdit&&(isAsg()||l.by===me.u)?`<button class="btn sm" data-dl="${l.i}">Delete</button>`:''}</td></tr>`).join(''):`<tr><td colspan="${T.f.length+3}" class="empty">No ${T.l.toLowerCase()} for this range.</td></tr>`}
+ </tbody></table></div></div>`;
+}
+function staffView(){
+ const us=Object.entries(S.users);
+ return `<div class="hd"><div><h2>Staff</h2><p>Each staff signs in with their own user name and password</p></div></div>
+ <div class="card"><form class="fg" id="adduser"><label>User name<input id="u_u" required></label><label>Password<input id="u_p" required></label><label>Full name<input id="u_n"></label><label>Role<select id="u_r"><option>staff</option><option>assigner</option><option>admin</option></select></label><label>Profile picture<input type="file" id="u_pic" accept="image/*"></label><button class="btn pri">Save staff</button></form>
+ <div class="sc"><table><thead><tr><th>User name</th><th>Name</th><th>Role</th><th>Vehicles</th><th></th></tr></thead><tbody>
+ ${us.length?us.map(([u,r])=>`<tr><td>${avatar(u,r.name)}<b>${esc(u)}</b></td><td>${esc(r.name)}</td><td>${esc(r.role)}</td><td>${Object.values(S.vehicles).filter(v=>staffsOf(v).includes(u)).length}</td><td><button class="btn sm" data-eu="${esc(u)}">Edit</button> <button class="btn sm" data-du="${esc(u)}">Delete</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No staff saved yet. Only default admin can sign in.</td></tr>'}
+ </tbody></table></div></div>`;
+}
+function zoneView(k){
+ const cm=k==='complaint',ty=cm?'complaint':'followup';
+ const ps=Object.entries(S.posts).map(([i,p])=>({i,...p})).filter(p=>p.type===ty).sort((a,b)=>b.i.localeCompare(a.i));
+ return `<div class="hd"><div><h2>${cm?'Complaint zone':'Post zone'}</h2><p>${cm?'Fleet complaints. Everyone can see these.':'Everyone can view vehicle ID, following staff, and react with emoji.'}</p></div></div>
+ <div class="card"><form class="fg" id="addpost"><input type="hidden" id="p_type" value="${ty}">
+ <label>Vehicle ID<input id="p_vid" list="vl" placeholder="MA…" required></label><datalist id="vl">${allVeh().map(v=>`<option value="${esc(v.id)}">`).join('')}</datalist>
+ <label style="grid-column:span 2">${cm?'Complaint':'Follow-up update'}<input id="p_text" required></label><button class="btn pri">Post</button></form>
+ ${ps.length?ps.map(postHtml).join(''):'<div class="empty">Nothing posted yet. Be the first.</div>'}</div>`;
+}
+function postHtml(p){
+ const cs=Object.entries(S.comments).map(([i,c])=>({i,...c})).filter(c=>c.pid===p.i).sort((a,b)=>a.i.localeCompare(b.i));
+ const vt=String(p.votes||'').split(',').filter(Boolean),own=isAsg()||p.by===me.u;
+ const v=S.vehicles[p.vid];
+ const followingStaff=staffsOf(v).join(', ');
+ const reactions=p.reactions||{};
+ return `<div class="post"><div class="vote"><button data-vote="${p.i}" class="${vt.includes(me.u)?'on':''}">▲</button><b>${vt.length}</b></div><div class="pb">
+ <h3><span class="vid-badge">${esc(p.vid)}</span>${p.type==='complaint'?` <span class="tag ${p.status==='Resolved'?'ok':'wait'}">${esc(p.status||'Open')}</span>`:''}${followingStaff?`<span class="following-badge">Following: ${esc(followingStaff)}</span>`:'<span class="following-badge">Not allotted</span>'}</h3>
+ <div class="meta">Posted by ${esc(p.name||p.by)} · ${fd(p.date)} · Driver: ${esc(v?.driver||'—')}</div><div>${esc(p.text)}</div>
+ <div class="reactions">${REACTIONS.map(emoji=>{
+  const users=String(reactions[emoji]||'').split(',').filter(Boolean);
+  const count=users.length;
+  const isOn=users.includes(me.u);
+  return count>0||isOn?`<button class="reaction ${isOn?'on':''}" data-react="${p.i}" data-emoji="${emoji}"><span class="emoji">${emoji}</span><span class="count">${count}</span></button>`:''
+ }).join('')}<button class="reaction" data-add-react="${p.i}" title="Add reaction">+</button></div>
+ <div style="margin-top:6px">${own&&p.type==='complaint'?`<button class="btn sm" data-res="${p.i}">${p.status==='Resolved'?'Reopen':'Mark resolved'}</button> `:''}${own?`<button class="btn sm" data-dp="${p.i}">Delete</button>`:''}</div>
+ ${cs.length?`<div class="cm">${cs.map(c=>`<div><b>${esc(c.name||c.by)}</b> ${esc(c.text)}</div>`).join('')}</div>`:''}
+ <form class="cf" data-cf="${p.i}"><input placeholder="Add a comment" required><button class="btn sm">Reply</button></form></div></div>`;
+}
+function tripView(){
+ const ts=Object.entries(S.trips).map(([i,t])=>({i,...t})).sort((a,b)=>((a.status||'Open')==='Open'?0:1)-((b.status||'Open')==='Open'?0:1)||b.i.localeCompare(a.i));
+ const eligibleVeh=myVeh();
+ return `<div class="hd"><div><h2>Trip zone</h2><p>Need a trip? Post it here with vehicle ID, due point, local, outstation, package and collection.</p></div></div>
+ <div class="card"><form class="fg" id="addtrip">
+ <label>Eligible Vehicle ID<input id="t_vid" list="vl_trip" placeholder="MA…" required></label><datalist id="vl_trip">${eligibleVeh.map(v=>`<option value="${esc(v.id)}">`).join('')}</datalist>
+ <label>From<input id="t_from" required></label><label>To<input id="t_to" required></label>
+ <label>When<input id="t_when" type="datetime-local" required></label>
+ <label>Passengers<input id="t_pax" type="number" min="1" value="1"></label>
+ <label>Contact phone<input id="t_phone" type="tel"></label>
+ <label>Due Point Count<input id="t_due" type="number" min="0" value="0"></label>
+ <label>Local<input id="t_local" placeholder="Local details"></label>
+ <label>Outstation<input id="t_out" placeholder="Outstation details"></label>
+ <label>Package<input id="t_pkg" placeholder="Package details"></label>
+ <label>Total Collection (₹)<input id="t_coll" type="number" min="0" step="0.01" value="0"></label>
+ <label>Note<input id="t_note"></label>
+ <button class="btn pri" style="grid-column:1/-1">Post trip need</button></form>
+ <div class="sc"><table><thead><tr><th>When</th><th>Vehicle</th><th>From → To</th><th>Due</th><th>Local</th><th>Outstation</th><th>Package</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>
+ ${ts.length?ts.map(t=>{const own=isAsg()||t.by===me.u,op=(t.status||'Open')==='Open';return `<tr><td>${esc((t.when||'').replace('T',' '))}</td><td><b>${esc(t.vid||'—')}</b></td><td>${esc(t.from)} → ${esc(t.to)}<br><small style="color:var(--mute)">${esc(t.note||'')} ${t.phone?'· '+esc(t.phone):''}</small></td><td>${esc(t.due||'0')}</td><td>${esc(t.local||'—')}</td><td>${esc(t.out||'—')}</td><td>${esc(t.pkg||'—')}</td><td><b>₹${esc(t.coll||'0')}</b></td><td><span class="tag ${op?'wait':'ok'}">${op?'Open':'Taken by '+esc(t.takenBy||'')}</span></td><td>${op?`<button class="btn sm pri" data-claim="${t.i}">I can take it</button> `:''}${own?`<button class="btn sm" data-dt="${t.i}">Delete</button>`:''}</td></tr>`}).join(''):'<tr><td colspan="10" class="empty">No trip needs posted.</td></tr>'}
+ </tbody></table></div></div>`;
+}
+function advanceView(){
+ const adm=isAsg();
+ const allAdv=Object.entries(S.advances).map(([i,a])=>({i,...a})).sort((a,b)=>b.date.localeCompare(a.date)||b.i.localeCompare(a.i));
+ const advs=adm?allAdv:allAdv.filter(a=>a.by===me.u||a.allottedTo===me.u);
+ const eligibleVeh=myVeh();
+ return `<div class="hd"><div><h2>Advance Trip Zone</h2><p>Staff can ask advance trip. Admin can allot advance trip to staff.</p></div><button class="btn" id="exadv">📥 Export CSV</button></div>
+ <div class="card"><form class="fg" id="addadvance">
+ <label>Date<input type="date" id="a_date" value="${today()}" required></label>
+ <label>Vehicle ID<input id="a_vid" list="vl_adv" placeholder="MA…" required></label><datalist id="vl_adv">${eligibleVeh.map(v=>`<option value="${esc(v.id)}">`).join('')}</datalist>
+ <label>Pickup Place<input id="a_pickup" required></label>
+ <label>Drop Place<input id="a_drop" required></label>
+ <label>KM<input id="a_km" type="number" min="0" step="0.1" value="0"></label>
+ <label>Due Point<input id="a_due" type="number" min="0" value="0"></label>
+ <label style="grid-column:1/-1">Remarks<input id="a_remarks" placeholder="Any special instructions"></label>
+ <button class="btn pri" style="grid-column:1/-1">Post Advance Trip</button></form>
+ <div class="sc"><table style="min-width:900px"><thead><tr><th>Date</th><th>Vehicle</th><th>Pickup → Drop</th><th>KM</th><th>Due</th><th>Remarks</th><th>Posted By</th><th>Allotted To</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+ ${advs.length?advs.map(a=>{const own=adm||a.by===me.u;const isAllotted=a.status==='Allotted';return `<tr><td>${fd(a.date)}</td><td><b>${esc(a.vid)}</b></td><td>${esc(a.pickup)} → ${esc(a.drop)}</td><td>${esc(a.km)}</td><td>${esc(a.due)}</td><td>${esc(a.remarks||'—')}</td><td>${esc(a.name||a.by)}</td><td>${esc(a.allottedTo||'—')}</td><td><span class="tag ${isAllotted?'ok':'wait'}">${isAllotted?'Allotted':'Pending'}</span></td><td>${adm?`<button class="btn sm" data-allot-adv="${a.i}">${isAllotted?'Reopen':'Allot'}</button> `:''}${own?`<button class="btn sm" data-da="${a.i}">Delete</button>`:''}</td></tr>`}).join(''):'<tr><td colspan="10" class="empty">No advance trips posted yet.</td></tr>'}
+ </tbody></table></div></div>`;
+}
+function syncView(){
+ return `<div class="hd"><div><h2>Settings</h2><p>Built-in Google Sheet sync setup</p></div></div>
+ <div class="card pad">
+  <h3>1. Google Sheet connection</h3>
+  <p style="color:var(--mute);margin:4px 0 12px">${dbMode==='shared'?'Connected to shared backend'+(lastSync?' · last synced '+lastSync:''):'Not connected yet'}</p>
+  <div class="stack">
+   <label>Google Apps Script Web App URL<input id="su" value="${esc(API_URL)}" placeholder="https://script.google.com/macros/s/…/exec"></label>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn pri" id="dosync">Save URL + Sync</button>
+    <button class="btn" id="testgs">Test Connection</button>
+    <button class="btn" id="pushall">Push Local Data to Sheet</button>
+    <button class="btn bad" id="disc">Reset to Default URL</button>
+   </div>
+  </div>
+ </div>
+ <div class="card pad">
+  <h3>2. Deploy instructions (For Admin Reference)</h3>
+  <ol class="steps">
+   <li>Open a new Google Sheet.</li>
+   <li>Go to <b>Extensions → Apps Script</b>.</li>
+   <li>Delete old code and paste the built-in code below.</li>
+   <li>Click <b>Deploy → New deployment → Web app</b>.</li>
+   <li>Set <b>Execute as: Me</b>.</li>
+   <li>Set <b>Who has access: Anyone</b>.</li>
+   <li>Copy the Web App URL and paste it above.</li>
+  </ol>
+ </div>
+ <div class="card pad">
+  <h3>3. Built-in Google Apps Script code</h3>
+  <p style="color:var(--mute);margin-bottom:10px">Copy this code into Google Apps Script. It includes login, fetch, save, delete, emoji reactions, advance trips and admin allotment sync.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+   <button class="btn pri" id="copygs">Copy Apps Script</button>
+   <button class="btn" id="dlgs">Download .gs</button>
+  </div>
+  <textarea class="codebox" readonly>${esc(GS_CODE)}</textarea>
+ </div>`;
+}
+
+/* events */
+function bind(){
+ const lf=$('#lf');
+ if(lf)lf.onsubmit=async e=>{
+  e.preventDefault();
+  const r=await login($('#lu').value,$('#lp').value);
+  if(r!==true)$('#le').textContent=r||'User name or password does not match.';
+ };
+ $('#lo')&&($('#lo').onclick=logout);
+ $('#th')&&($('#th').onclick=()=>{
+  const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  r.dataset.theme=d?'light':'dark';
+ });
+ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;vid=null;render()});
+ document.querySelectorAll('[data-vid]').forEach(r=>r.onclick=()=>{vid=r.dataset.vid;tab='followup';from=to='';nf=nt='';render()});
+ $('#back')&&($('#back').onclick=()=>{vid=null;render()});
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+ const sq=$('#sq');
+ if(sq)sq.oninput=()=>{q=sq.value;render();const n=$('#sq');n.focus();n.setSelectionRange(q.length,q.length)};
+ $('#sf')&&($('#sf').onchange=e=>{fstaff=e.target.value;render()});
+ $('#df')&&($('#df').onchange=e=>{from=e.target.value;render()});
+ $('#dt')&&($('#dt').onchange=e=>{to=e.target.value;render()});
+
+ const al=$('#addlog');
+ if(al)al.onsubmit=e=>{
+  e.preventDefault();
+  if(!canEditVehicle(vid))return toast('Only allotted staff or admin can edit this driver follow-up');
+  const o={vid,kind:tab,date:$('#l_date').value,by:me.u};
+  TABS[tab].f.forEach(f=>o[f.k]=$('#l_'+f.k).value.trim());
+  if($('#l_share')?.checked)addPost('followup',vid,`Came: ${o.came} · Followed up: ${o.followed}${o.said?' · '+o.said:''}`);
+  if(tab==='followup'){
+   const ex=Object.entries(S.logs).find(([i,l])=>l.vid===vid&&l.kind==='followup'&&l.date===o.date);
+   if(ex){put('logs',ex[0],o);toast('Follow-up updated');return}
+  }
+  put('logs',nid(),o);
+  toast('Entry saved');
+ };
+ document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{del('logs',b.dataset.dl);toast('Entry deleted')});
+ $('#rf')&&($('#rf').onclick=()=>pull(true));
+
+ $('#upv')&&($('#upv').onclick=()=>$('#upfile').click());
+ $('#upfile')&&($('#upfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importVehicles(f)});
+ $('#exv')&&($('#exv').onclick=()=>exportKind('vehicles'));
+
+ const cf=$('#chatform');
+ if(cf)cf.onsubmit=e=>{
+  e.preventDefault();
+  const t=$('#chatin').value.trim();if(!t)return;
+  put('comments',nid(),{kind:'chat',text:t,by:me.u,name:me.name,date:today(),ts:Date.now()});
+ };
+ document.querySelectorAll('[data-dchat]').forEach(b=>b.onclick=()=>del('comments',b.dataset.dchat));
+
+ const nfm=$('#noteform');
+ if(nfm){
+  const nd=$('#notes');nd.ontoggle=()=>{notesOpen=nd.open};
+  nfm.onsubmit=e=>{
+   e.preventDefault();
+   const id=$('#n_vid').value.trim().toUpperCase();
+   if(id&&!S.vehicles[id])return toast('Vehicle ID not found');
+   put('comments',nid(),{kind:'note',vid:id,date:$('#n_date').value,text:$('#n_text').value.trim(),by:me.u,name:me.name,page:nfm.dataset.page,ts:Date.now()});
+   toast('Note added');
+  };
+  $('#n_fv')&&($('#n_fv').onchange=e=>{nv=e.target.value;render()});
+  $('#n_ff').onchange=e=>{nf=e.target.value;render()};
+  $('#n_ft').onchange=e=>{nt=e.target.value;render()};
+  $('#n_clr').onclick=()=>{nv=nf=nt='';render()};
+ }
+ document.querySelectorAll('[data-dnote]').forEach(b=>b.onclick=()=>{del('comments',b.dataset.dnote);toast('Note deleted')});
+
+
+ $('#dosync')&&($('#dosync').onclick=async()=>{
+  const su=$('#su');
+  if(su&&su.value.trim()&&!setUrl(su.value))return toast('Paste full URL starting with https://');
+  if(dbMode!=='shared')return toast('Paste Google Apps Script URL first');
+  await pull(true);
+ });
+ $('#testgs')&&($('#testgs').onclick=async()=>{
+  const su=$('#su');
+  if(su&&su.value.trim())setUrl(su.value);
+  if(dbMode!=='shared')return toast('Paste URL first');
+  try{
+   const j=await api('ping');
+   toast('Connection OK: '+j.time);
+  }catch(e){toast('Connection failed: '+e.message)}
+ });
+ $('#disc')&&($('#disc').onclick=disconnectSheet);
+ $('#pushall')&&($('#pushall').onclick=async()=>{
+  if(me.role!=='admin')return toast('Admin only');
+  if(dbMode!=='shared')return toast('Connect Google Sheet first');
+  if(!confirm('Push all current local/browser data to Google Sheet? Existing matching IDs will be updated.'))return;
+  try{
+   await api('bulkSave',{data:S});
+   await pull(true);
+   toast('All data pushed to Google Sheet');
+  }catch(e){toast('Push failed: '+e.message)}
+ });
+ $('#copygs')&&($('#copygs').onclick=()=>copyText(GS_CODE));
+ $('#dlgs')&&($('#dlgs').onclick=downloadGs);
+
+ const ap=$('#addpost');
+ if(ap)ap.onsubmit=e=>{
+  e.preventDefault();
+  const id=$('#p_vid').value.trim().toUpperCase();
+  if(!S.vehicles[id])return toast('Vehicle ID not found. Ask admin to create/allot vehicle.');
+  addPost($('#p_type').value,id,$('#p_text').value.trim());
+  toast('Posted');
+ };
+ document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{
+  const p=S.posts[b.dataset.vote],vt=String(p.votes||'').split(',').filter(Boolean),i=vt.indexOf(me.u);
+  i<0?vt.push(me.u):vt.splice(i,1);
+  p.votes=vt.join(',');
+  if(dbMode==='shared')api('vote',{id:b.dataset.vote}).then(pull).catch(e=>toast(e.message));
+  else saveLocal();
+  render();
+ });
+ document.querySelectorAll('[data-react]').forEach(b=>b.onclick=()=>{
+  const p=S.posts[b.dataset.react],emoji=b.dataset.emoji;
+  if(!p.reactions)p.reactions={};
+  const users=String(p.reactions[emoji]||'').split(',').filter(Boolean);
+  const i=users.indexOf(me.u);
+  if(i<0)users.push(me.u);else users.splice(i,1);
+  p.reactions[emoji]=users.join(',');
+  if(dbMode==='shared')api('react',{id:b.dataset.react,emoji,users:p.reactions[emoji]}).then(pull).catch(e=>toast(e.message));
+  else saveLocal();
+  render();
+ });
+ document.querySelectorAll('[data-add-react]').forEach(b=>b.onclick=()=>{
+  const emoji=prompt('Choose emoji reaction:\n'+REACTIONS.join(' '));
+  if(!emoji||!REACTIONS.includes(emoji))return;
+  const p=S.posts[b.dataset.addReact];
+  if(!p.reactions)p.reactions={};
+  const users=String(p.reactions[emoji]||'').split(',').filter(Boolean);
+  if(!users.includes(me.u))users.push(me.u);
+  p.reactions[emoji]=users.join(',');
+  if(dbMode==='shared')api('react',{id:b.dataset.addReact,emoji,users:p.reactions[emoji]}).then(pull).catch(e=>toast(e.message));
+  else saveLocal();
+  render();
+ });
+ document.querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>{const p=S.posts[b.dataset.res];put('posts',b.dataset.res,{...p,status:p.status==='Resolved'?'Open':'Resolved'})});
+ document.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>{del('posts',b.dataset.dp);toast('Post deleted')});
+ document.querySelectorAll('[data-cf]').forEach(f=>f.onsubmit=e=>{e.preventDefault();put('comments',nid(),{pid:f.dataset.cf,text:f.querySelector('input').value.trim(),by:me.u,name:me.name,date:today()})});
+
+ const at=$('#addtrip');
+ if(at)at.onsubmit=e=>{
+  e.preventDefault();
+  const id=$('#t_vid').value.trim().toUpperCase();
+  if(!S.vehicles[id])return toast('Vehicle ID not found');
+  put('trips',nid(),{vid:id,from:$('#t_from').value.trim(),to:$('#t_to').value.trim(),when:$('#t_when').value,pax:$('#t_pax').value,phone:$('#t_phone').value.trim(),due:$('#t_due').value,local:$('#t_local').value.trim(),out:$('#t_out').value.trim(),pkg:$('#t_pkg').value.trim(),coll:$('#t_coll').value,note:$('#t_note').value.trim(),status:'Open',by:me.u,name:me.name,takenBy:'',date:today()});
+  toast('Trip need posted');
+ };
+ document.querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>{
+  const t=S.trips[b.dataset.claim];
+  t.status='Taken';
+  t.takenBy=me.name;
+  if(dbMode==='shared')api('claim',{id:b.dataset.claim,name:me.name}).then(pull).catch(e=>toast(e.message));
+  else saveLocal();
+  render();
+  toast('Trip taken');
+ });
+ document.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>del('trips',b.dataset.dt));
+
+ const aa=$('#addadvance');
+ if(aa)aa.onsubmit=e=>{
+  e.preventDefault();
+  const id=$('#a_vid').value.trim().toUpperCase();
+  if(!S.vehicles[id])return toast('Vehicle ID not found');
+  put('advances',nid(),{date:$('#a_date').value,vid:id,pickup:$('#a_pickup').value.trim(),drop:$('#a_drop').value.trim(),km:$('#a_km').value,due:$('#a_due').value,remarks:$('#a_remarks').value.trim(),status:'Pending',by:me.u,name:me.name,allottedTo:''});
+  toast('Advance trip posted');
+ };
+ document.querySelectorAll('[data-da]').forEach(b=>b.onclick=()=>{del('advances',b.dataset.da);toast('Advance trip deleted')});
+ document.querySelectorAll('[data-allot-adv]').forEach(b=>b.onclick=e=>{
+  e.stopPropagation();
+  if(!isAsg())return toast('Only admin or assigner can allot advance trip');
+  const a=S.advances[b.dataset.allotAdv];
+  if(a.status==='Pending'){
+   const staff=prompt('Enter staff username to allot this advance trip:');
+   if(staff&&staff.trim()){
+    const s=staff.trim().toLowerCase();
+    if(!S.users[s])return toast('Staff username not found. Create staff first.');
+    put('advances',b.dataset.allotAdv,{...a,status:'Allotted',allottedTo:s});
+    toast('Advance trip allotted to '+s);
+   }
+  }else{
+   put('advances',b.dataset.allotAdv,{...a,status:'Pending',allottedTo:''});
+   toast('Advance trip reopened');
+  }
+ });
+ $('#exadv')&&($('#exadv').onclick=()=>exportKind('advance'));
+
+ $('#addv')&&($('#addv').onclick=()=>{
+  if(!isAsg())return toast('Only admin or assigner can create vehicle ID');
+  const id=(prompt('Vehicle ID must start with MA')||'').trim().toUpperCase();
+  if(!id)return;
+  if(!id.startsWith('MA'))return toast('Vehicle ID must start with MA');
+  if(S.vehicles[id])return toast('Vehicle ID already exists. Cannot recreate.');
+  const driver=prompt('Driver name optional')||'';
+  const staff=(prompt('Allot to staff username optional. Leave blank to skip.')||'').trim().toLowerCase();
+  if(staff&&!S.users[staff])return toast('Staff username not found. Create staff first or leave blank.');
+  put('vehicles',id,{driver,staff,type:'',plate:'',phone:''});
+  toast('Vehicle created');
+ });
+ document.querySelectorAll('[data-allot-v]').forEach(b=>b.onclick=e=>{
+  e.stopPropagation();
+  if(!isAsg())return toast('Only admin or assigner can allot vehicle');
+  const vehicleId=b.dataset.allotV;
+  const v=S.vehicles[vehicleId];
+  const staff=prompt(`Allot vehicle ${vehicleId} to up to ${MAX_STAFF} staff usernames (comma separated).\nLeave blank to unassign.\nCurrent: ${staffsOf(v).join(', ')||'none'}`,staffsOf(v).join(', '));
+  if(staff!==null){
+   const list=[...new Set(staff.toLowerCase().split(',').map(x=>x.trim()).filter(Boolean))];
+   if(list.length>MAX_STAFF)return toast(`Maximum ${MAX_STAFF} staff per vehicle`);
+   const bad=list.find(x=>!S.users[x]);
+   if(bad)return toast('Staff username not found: '+bad);
+   put('vehicles',vehicleId,{...v,staff:list.join(',')});
+   toast('Vehicle allotment updated');
+  }
+ });
+
+ const au=$('#adduser');
+ if(au)au.onsubmit=async e=>{
+  e.preventDefault();
+  if(me.role!=='admin')return toast('Admin only');
+  const u=$('#u_u').value.trim().toLowerCase();
+  const f=$('#u_pic').files[0];
+  const pic=f?await shrinkPic(f):keepPic;
+  put('users',u,{password:$('#u_p').value,name:$('#u_n').value.trim()||u,role:$('#u_r').value,pic});
+  keepPic='';
+  toast('Staff saved');
+ };
+ document.querySelectorAll('[data-eu]').forEach(b=>b.onclick=()=>{const u=b.dataset.eu,r=S.users[u];keepPic=r.pic||'';$('#u_u').value=u;$('#u_p').value=r.password;$('#u_n').value=r.name;$('#u_r').value=r.role;$('#u_p').focus()});
+ document.querySelectorAll('[data-du]').forEach(b=>b.onclick=()=>{if(b.dataset.du===me.u)return toast('You cannot delete current account');del('users',b.dataset.du);toast('Staff deleted')});
+}
+
+function exportKind(k,id){
+ if(k==='staff')return saveCsv('staff.csv',[['username','password','name','role'],...Object.entries(S.users).map(([u,r])=>[u,r.password,r.name,r.role])]);
+ if(k==='vehicles')return saveCsv('vehicles.csv',[['id','driver','type','plate','phone','staff'],...Object.entries(S.vehicles).map(([i,v])=>[i,v.driver,v.type,v.plate,v.phone,v.staff])]);
+ if(k==='advance'){
+  const adm=isAsg();
+  const advs=Object.entries(S.advances).map(([i,a])=>({i,...a})).filter(a=>adm||a.by===me.u||a.allottedTo===me.u).sort((a,b)=>a.date.localeCompare(b.date));
+  return saveCsv('advance_trips.csv',[['date','vehicle_id','pickup','drop','km','due_point','remarks','posted_by','allotted_to','status'],...advs.map(a=>[a.date,a.vid,a.pickup,a.drop,a.km,a.due,a.remarks,a.name||a.by,a.allottedTo||'',a.status])]);
+ }
+ const T=TABS[k],ls=Object.values(S.logs).filter(l=>l.kind===k&&(!id||l.vid===id)&&(isAsg()||staffsOf(S.vehicles[l.vid]).includes(me.u))).sort((a,b)=>a.date.localeCompare(b.date));
+ saveCsv(`${k}${id?'-'+id:''}.csv`,[['vehicle_id','date',...T.f.map(f=>f.l),'by'],...ls.map(l=>[l.vid,l.date,...T.f.map(f=>l[f.k]),l.by])]);
+}
+
+render();
+initDb();
+</script>
+</body>
+</html>
